@@ -25,8 +25,7 @@ export const useTableSearch = ({
   const searchableColumnKeys = computed(() =>
     columns.value
       .filter(column => column.key !== 'actions')
-      .map(column => column.key),
-  )
+      .map(column => column.key))
 
   const searchableTextByRow = computed(() => {
     const searchableKeys = searchableColumnKeys.value

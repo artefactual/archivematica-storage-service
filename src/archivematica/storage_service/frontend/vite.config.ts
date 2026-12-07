@@ -75,8 +75,7 @@ const createProxyConfig = (target: string, includeAuth = false): ProxyOptions =>
       const cookies = proxyRes.headers['set-cookie']
       if (cookies) {
         proxyRes.headers['set-cookie'] = cookies.map((cookie: string) =>
-          cookie.replace(/Domain=[^;]+;?/gi, ''),
-        )
+          cookie.replace(/Domain=[^;]+;?/gi, ''))
       }
       if (req.headers.origin) {
         res.setHeader('Access-Control-Allow-Origin', req.headers.origin)
