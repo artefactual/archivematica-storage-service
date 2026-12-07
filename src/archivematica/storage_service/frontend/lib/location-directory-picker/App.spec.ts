@@ -150,7 +150,7 @@ describe('LocationDirectoryPickerApp', () => {
       'Space root',
       'space-root',
     ])
-    expect((tree.props('expanded') as string[])).toContain('root:')
+    expect(tree.props('expanded') as string[]).toContain('root:')
     expect(mockBrowseSpaceDirectory).toHaveBeenCalledTimes(1)
   })
 
