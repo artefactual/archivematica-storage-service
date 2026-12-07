@@ -1075,7 +1075,7 @@ def test_reingest_with_replicas(
 
     package = Package.objects.get(uuid=scenario.PACKAGE_UUID)
     current_path = package.current_path
-    original_replicas = list(Package.objects.filter(replicated_package=package.uuid))
+    original_replicas = list(Package.objects.filter(replicated_package=package))
     original_replica_uuids = {replica.uuid for replica in original_replicas}
     assert len(original_replicas) == 1
 
@@ -1130,7 +1130,7 @@ def test_reingest_with_replicas(
     assert resp.status_code == 200
     assert json.loads(resp.text)["success"] is True
 
-    replicas = list(Package.objects.filter(replicated_package=package.uuid))
+    replicas = list(Package.objects.filter(replicated_package=package))
     deleted_replicas = [
         replica for replica in replicas if replica.status == Package.DELETED
     ]
@@ -2057,7 +2057,7 @@ def test_deleting_replica_keeps_original_aip(
     scenario.assert_stored()
 
     aip = Package.objects.get(uuid=scenario.PACKAGE_UUID)
-    replica = Package.objects.get(replicated_package=aip.uuid)
+    replica = Package.objects.get(replicated_package=aip)
     aip_full_path = str(aip.full_path)
     replica_full_path = str(replica.full_path)
 
@@ -2099,9 +2099,7 @@ def test_deleting_replica_keeps_original_aip(
     # Only the original remains uploaded; no uploaded replica points at it.
     assert Package.objects.filter(status=Package.UPLOADED).count() == 1
     assert (
-        Package.objects.filter(
-            replicated_package=aip.uuid, status=Package.UPLOADED
-        ).count()
+        Package.objects.filter(replicated_package=aip, status=Package.UPLOADED).count()
         == 0
     )
 
